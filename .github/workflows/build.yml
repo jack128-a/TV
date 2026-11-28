@@ -23,11 +23,19 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # setup-android's `packages` input defaults to `tools platform-tools`,
+          # but `tools` is the obsolete SDK Tools package Google removed from the
+          # SDK repository (replaced by cmdline-tools). sdkmanager 16.0 fails with
+          # "Failed to find package 'tools'" and exit code 1. Empty string disables
+          # the action's own package install; the next step installs exactly what
+          # the build needs, including platform-tools.
+          packages: ''
 
       - name: Install Android platform and build-tools
         run: |
           yes | sdkmanager --licenses
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
 
       - name: Generate debug keystore and local.properties
         run: |
