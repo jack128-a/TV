@@ -21,6 +21,7 @@ import java.util.List;
 
 @Entity(indices = @Index(value = {"url", "type"}, unique = true))
 public class Config {
+    private static final String DEFAULT_URL = "https://raw.githubusercontent.com/jack128-a/tvbox-config/main/box.json";
 
     @PrimaryKey(autoGenerate = true)
     @SerializedName("id")
@@ -92,7 +93,7 @@ public class Config {
 
     public static Config vod() {
         Config item = AppDatabase.get().getConfigDao().findOne(0);
-        return item == null ? create(0) : item;
+        return item == null ? create(0, DEFAULT_URL) : item;
     }
 
     public static Config live() {
